@@ -577,8 +577,8 @@ window.fetchCustomers = async function () {
                 <div class="trip-card" style="flex-direction: column; align-items: stretch;">
                     <div class="trip-info">
                         <h3 style="color: #0056b3; margin-bottom: 10px;"><i class="fa-solid fa-ticket"></i> Ticket #${ticket.id.slice(0, 8)}</h3>
-                        <p><strong>Name:</strong> ${customer.name}</p>
-                        <p><strong>National id:</strong> ${customer.national_id}</p>
+                        <p><strong>Name:</strong> ${escapeHTML(customer.name)}</p>
+                        <p><strong>National id:</strong> ${escapeHTML(customer.national_id)}</p>
                         <hr style="margin: 10px 0; border: 0; border-top: 1px solid #ddd;">
                         <p><strong>Trip:</strong> ${ticket.depart} ➔ ${ticket.arrive}</p>
                         <p><strong>Depart time:</strong> ${departure}</p>
@@ -658,7 +658,11 @@ window.openTicketDeleteConfirm = function (ticketId, tripId) {
     // إظهار نافذة التأكيد
     openModal('deleteTicketModal');
 };
-
+// Security layer: turns special characters into plain text so user input can never run as code
+function escapeHTML(value) {
+    const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+    return String(value ?? '').replace(/[&<>"']/g, ch => map[ch]);
+}
 toggle.addEventListener("click", () => {
     sidebar.classList.toggle("close")
 });
